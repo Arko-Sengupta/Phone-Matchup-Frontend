@@ -7,6 +7,6 @@ export default defineConfig({
     port: 3000,
   },
   define: {
-    'import.meta.env.VITE_API_URL': JSON.stringify('http://127.0.0.1:5000/ETLPipe'),
+    'import.meta.env.VITE_API_URL': JSON.stringify('https://phone-matchup-backend.vercel.app/ETLPipe'),
   },
 })
