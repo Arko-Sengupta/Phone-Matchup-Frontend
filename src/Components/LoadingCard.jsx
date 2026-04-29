@@ -1,10 +1,10 @@
 import { motion } from 'framer-motion'
 
-function SkeletonLine({ w = 'w-full', h = 'h-3' }) {
+const SkeletonLine = ({ w = 'w-full', h = 'h-3' }) => {
   return <div className={`skeleton ${w} ${h} rounded-md`} />
 }
 
-function LoadingSingle({ delay }) {
+const LoadingSingle = ({ delay }) => {
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -37,7 +37,7 @@ function LoadingSingle({ delay }) {
   )
 }
 
-export default function LoadingCard({ count = 3 }) {
+const LoadingCard = ({ count = 3 }) => {
   return (
     <>
       {Array.from({ length: count }).map((_, i) => (
@@ -46,3 +46,5 @@ export default function LoadingCard({ count = 3 }) {
     </>
   )
 }
+
+export default LoadingCard

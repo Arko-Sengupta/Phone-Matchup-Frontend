@@ -12,7 +12,7 @@ const PLATFORM_STYLES = {
   samsung: { label: 'Samsung Shop', color: '#1428a0', bg: 'rgba(20,40,160,0.15)', border: 'rgba(20,40,160,0.4)' },
 }
 
-function getPlatform(url = '') {
+const GetPlatform = (url = '') => {
   const u = url.toLowerCase()
   if (u.includes('flipkart')) return PLATFORM_STYLES.flipkart
   if (u.includes('amazon')) return PLATFORM_STYLES.amazon
@@ -25,7 +25,7 @@ function getPlatform(url = '') {
   return { label: 'Online', color: '#64748b', bg: 'rgba(100,116,139,0.12)', border: 'rgba(100,116,139,0.3)' }
 }
 
-function StarRating({ rating }) {
+const StarRating = ({ rating }) => {
   const stars = Math.round(rating * 2) / 2
   return (
     <div className="flex items-center gap-1">
@@ -42,7 +42,7 @@ function StarRating({ rating }) {
   )
 }
 
-function SpecRow({ icon: Icon, label, value, color = '#6366f1' }) {
+const SpecRow = ({ icon: Icon, label, value, color = '#6366f1' }) => {
   if (!value || value === 'None' || value === 'null') return null
   return (
     <div className="flex items-start gap-3 py-2.5 border-b border-white/5 last:border-0">
@@ -60,8 +60,8 @@ function SpecRow({ icon: Icon, label, value, color = '#6366f1' }) {
   )
 }
 
-export default function PhoneCard({ phone, index }) {
-  const platform = getPlatform(phone.url)
+const PhoneCard = ({ phone, index }) => {
+  const platform = GetPlatform(phone.url)
   const hasDiscount = phone.discount && phone.discount !== 'None' && phone.discount !== 'null'
 
   return (
@@ -144,3 +144,5 @@ export default function PhoneCard({ phone, index }) {
     </motion.article>
   )
 }
+
+export default PhoneCard

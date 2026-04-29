@@ -7,18 +7,18 @@ const BUDGET_MIN = 5000
 const BUDGET_MAX = 200000
 const BUDGET_STEP = 1000
 
-function formatBudget(val) {
+const FormatBudget = (val) => {
   if (val >= 100000) return `₹${(val / 100000).toFixed(1)}L`
   if (val >= 1000) return `₹${(val / 1000).toFixed(0)}K`
   return `₹${val}`
 }
 
-export default function SearchForm({ onSearch, loading }) {
+const SearchForm = ({ onSearch, loading }) => {
   const [brand, setBrand] = useState('')
   const [budget, setBudget] = useState(30000)
   const [error, setError] = useState('')
 
-  function handleSubmit(e) {
+  const HandleSubmit = (e) => {
     e.preventDefault()
     if (!brand.trim()) {
       setError('Please Select A Smartphone Brand.')
@@ -42,7 +42,7 @@ export default function SearchForm({ onSearch, loading }) {
       className="w-full max-w-2xl mx-auto px-4 mb-16"
     >
       <form
-        onSubmit={handleSubmit}
+        onSubmit={HandleSubmit}
         className="glass-strong gradient-border rounded-3xl p-6 sm:p-8 md:p-10"
       >
         <div className="mb-7">
@@ -88,8 +88,8 @@ export default function SearchForm({ onSearch, loading }) {
           </div>
 
           <div className="flex justify-between text-xs text-slate-500 font-medium">
-            <span>{formatBudget(BUDGET_MIN)}</span>
-            <span>{formatBudget(BUDGET_MAX)}</span>
+            <span>{FormatBudget(BUDGET_MIN)}</span>
+            <span>{FormatBudget(BUDGET_MAX)}</span>
           </div>
         </div>
 
@@ -125,3 +125,5 @@ export default function SearchForm({ onSearch, loading }) {
     </motion.div>
   )
 }
+
+export default SearchForm

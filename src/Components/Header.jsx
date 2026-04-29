@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { Smartphone } from 'lucide-react'
 
-export default function Header() {
+const Header = () => {
   return (
     <motion.header
       initial={{ opacity: 0, y: -30 }}
@@ -50,3 +50,5 @@ export default function Header() {
     </motion.header>
   )
 }
+
+export default Header

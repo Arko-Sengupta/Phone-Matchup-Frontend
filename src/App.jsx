@@ -3,14 +3,14 @@ import { motion, AnimatePresence } from 'framer-motion'
 import axios from 'axios'
 import { AlertTriangle, SearchX, Sparkles } from 'lucide-react'
 
-import Header from './components/Header'
-import SearchForm from './components/SearchForm'
-import PhoneCard from './components/PhoneCard'
-import LoadingCard from './components/LoadingCard'
+import Header from './Components/Header'
+import SearchForm from './Components/SearchForm'
+import PhoneCard from './Components/PhoneCard'
+import LoadingCard from './Components/LoadingCard'
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:5000/ETLPipe'
 
-function parsePandasDict(raw) {
+const ParsePandasDict = (raw) => {
   if (!raw || typeof raw !== 'object') return []
   const keys = Object.keys(raw)
   if (!keys.length) return []
@@ -22,7 +22,7 @@ function parsePandasDict(raw) {
   })
 }
 
-function EmptyState({ message }) {
+const EmptyState = ({ message }) => {
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.95 }}
@@ -39,7 +39,7 @@ function EmptyState({ message }) {
   )
 }
 
-function ErrorState({ message }) {
+const ErrorState = ({ message }) => {
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.95 }}
@@ -56,14 +56,14 @@ function ErrorState({ message }) {
   )
 }
 
-export default function App() {
+const App = () => {
   const [phones, setPhones] = useState([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
   const [searched, setSearched] = useState(false)
   const [lastQuery, setLastQuery] = useState({ brand: '', budget: 0 })
 
-  async function handleSearch(brand, budget) {
+  const HandleSearch = async (brand, budget) => {
     setLoading(true)
     setError(null)
     setPhones([])
@@ -72,7 +72,7 @@ export default function App() {
 
     try {
       const { data } = await axios.post(API_URL, { brand: `${brand} Smartphones`, price: String(budget) })
-      const results = parsePandasDict(data.response)
+      const results = ParsePandasDict(data.response)
       setPhones(results)
     } catch (err) {
       const msg = err?.response?.data?.Error || 'Could Not Connect To The Backend. Make Sure The Flask Server Is Running.'
@@ -89,7 +89,7 @@ export default function App() {
     <div className="min-h-screen">
       <div className="max-w-7xl mx-auto">
         <Header />
-        <SearchForm onSearch={handleSearch} loading={loading} />
+        <SearchForm onSearch={HandleSearch} loading={loading} />
 
         <main className="px-4 pb-20">
           <AnimatePresence mode="wait">
@@ -156,3 +156,5 @@ export default function App() {
     </div>
   )
 }
+
+export default App

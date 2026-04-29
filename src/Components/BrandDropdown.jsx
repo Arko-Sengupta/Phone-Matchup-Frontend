@@ -21,7 +21,7 @@ const BRANDS = [
   'Lava',
 ]
 
-export default function BrandDropdown({ value, onChange, onClear }) {
+const BrandDropdown = ({ value, onChange, onClear }) => {
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const containerRef = useRef(null)
@@ -32,27 +32,27 @@ export default function BrandDropdown({ value, onChange, onClear }) {
     : BRANDS
 
   useEffect(() => {
-    function handleClickOutside(e) {
+    const HandleClickOutside = (e) => {
       if (containerRef.current && !containerRef.current.contains(e.target)) {
         setOpen(false)
         setQuery('')
       }
     }
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
+    document.addEventListener('mousedown', HandleClickOutside)
+    return () => document.removeEventListener('mousedown', HandleClickOutside)
   }, [])
 
   useEffect(() => {
     if (open && inputRef.current) inputRef.current.focus()
   }, [open])
 
-  function select(brand) {
+  const Select = (brand) => {
     onChange(brand)
     setOpen(false)
     setQuery('')
   }
 
-  function handleClear(e) {
+  const HandleClear = (e) => {
     e.stopPropagation()
     onClear()
     setQuery('')
@@ -81,7 +81,7 @@ export default function BrandDropdown({ value, onChange, onClear }) {
         <span className="flex items-center gap-1 flex-shrink-0 ml-2">
           {value && (
             <span
-              onClick={handleClear}
+              onClick={HandleClear}
               className="p-1 rounded-md hover:bg-white/10 transition-colors cursor-pointer"
             >
               <X size={14} className="text-slate-400" />
@@ -131,7 +131,7 @@ export default function BrandDropdown({ value, onChange, onClear }) {
                 <li key={brand}>
                   <button
                     type="button"
-                    onClick={() => select(brand)}
+                    onClick={() => Select(brand)}
                     className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-left transition-colors duration-150"
                     style={{
                       background: value === brand ? 'rgba(99,102,241,0.15)' : 'transparent',
@@ -154,3 +154,5 @@ export default function BrandDropdown({ value, onChange, onClear }) {
     </div>
   )
 }
+
+export default BrandDropdown
